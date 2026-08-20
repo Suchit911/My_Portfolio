@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0F292F;
+    --bg-dark: #07161B;
+    --bg-darker: #040D10;
+    --accent-burgundy: #501F3A;
+    --primary-magenta: #CB2D6F;
+    --primary-teal: #14A098;
+    --text-white: #FFFFFF;
+    --text-gray: #CCCCCC;
+    --text-muted: #668890;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-gray);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Utilities for Retro Computing Interface */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* CRT Scanlines Overlay */
+.crt-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* Retro Pixel Pattern Overlay */
+.bg-grid-pattern {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(20, 160, 152, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 160, 152, 0.05) 1px, transparent 1px);
+}
+
+/* Retro Window Frame Shadows & Borders */
+.retro-window-magenta {
+  border: 1px solid rgba(203, 45, 111, 0.6);
+  box-shadow: 0 0 20px rgba(203, 45, 111, 0.15), inset 0 0 15px rgba(80, 31, 58, 0.3);
+}
+
+.retro-window-teal {
+  border: 1px solid rgba(20, 160, 152, 0.5);
+  box-shadow: 0 0 20px rgba(20, 160, 152, 0.12), inset 0 0 15px rgba(20, 160, 152, 0.05);
+}
+
+.retro-card-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.retro-card-glow:hover {
+  border-color: #CB2D6F;
+  box-shadow: 0 0 25px rgba(203, 45, 111, 0.3), inset 0 0 10px rgba(203, 45, 111, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07161B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14A098;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CB2D6F;
+}
+
+/* Scanline Animation */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+/* Blinking Cursor Animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: blink 1s step-end infinite;
+}
